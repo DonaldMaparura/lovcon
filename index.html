@@ -192,8 +192,13 @@ tr:hover td{background:var(--bg3)}
 </head>
 <body>
 
+<!-- LOADING -->
+<div id="loading" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg)">
+  <div style="text-align:center"><div style="font-size:70px;animation:bob 3s ease-in-out infinite">🐓</div><div style="font-size:50px;font-weight:800;background:linear-gradient(135deg,#7ec97e,#f5c842);-webkit-background-clip:text;-webkit-text-fill-color:transparent">LovCon</div></div>
+</div>
+
 <!-- SPLASH -->
-<div id="splash">
+<div id="splash" class="hidden">
   <div class="sc">
     <div>
       <div class="logo-ico">🐓</div>
@@ -213,7 +218,7 @@ tr:hover td{background:var(--bg3)}
 </div>
 
 <!-- APP -->
-<div id="app" class="hidden" style="display:none">
+<div id="app" class="hidden">
   <aside id="sb">
     <div class="sbh">
       <span style="font-size:24px">🐓</span>
@@ -445,10 +450,11 @@ window.showT=(msg,t='')=>{const el=g('toastEl');el.textContent=msg;el.className=
 
 // ── AUTH ──────────────────────────────────────────────────────────
 onAuthStateChanged(auth,async u=>{
+  g('loading').classList.add('hidden');
   if(u){uid=u.id||u.uid;g('uel').textContent=u.email;
-    g('splash').style.display='none';g('app').style.display='flex';
+    g('splash').classList.add('hidden');g('app').classList.remove('hidden');
     await loadAll();init();}
-  else{g('splash').style.display='flex';g('app').style.display='none';}
+  else{g('splash').classList.remove('hidden');g('app').classList.add('hidden');}
 });
 const ferr=c=>({'auth/user-not-found':'No account found.','auth/wrong-password':'Incorrect password.','auth/email-already-in-use':'Email already registered.','auth/weak-password':'Password needs 6+ chars.','auth/invalid-email':'Invalid email.','auth/invalid-credential':'Invalid email or password.'}[c]||'Auth error.');
 window.doLogin=async()=>{const err=g('aerr');try{err.textContent='';await signInWithEmailAndPassword(auth,v('lem'),v('lpw'));}catch(x){err.textContent='❌ '+ferr(x.code);}};
